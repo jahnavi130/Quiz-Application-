@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizSpark | Java Quiz Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">Q</span> QuizSpark</a>
+    <span class="top-note">Java Collection Framework Project</span>
+  </header>
+
+  <main class="shell">
+    <section id="welcomeScreen" class="panel welcome">
+      <div class="eyebrow">LEARN · PLAY · IMPROVE</div>
+      <h1>Challenge your<br><span>knowledge.</span></h1>
+      <p class="lead">A simple, interactive quiz experience built around Java and the Java Collection Framework.</p>
+      <div class="feature-row">
+        <div><b>10</b><small>Questions</small></div>
+        <div><b>4</b><small>Options each</small></div>
+        <div><b>3</b><small>Hearts</small></div>
+      </div>
+      <form id="startForm" class="start-form">
+        <label for="playerName">Enter your display name</label>
+        <input id="playerName" maxlength="22" placeholder="e.g. Harshini" required>
+        <button class="primary" type="submit">Start quiz <span>→</span></button>
+      </form>
+      <p class="small-note">Demo website · No account or password is required.</p>
+    </section>
+
+    <section id="rulesScreen" class="panel hidden">
+      <div class="eyebrow">BEFORE YOU BEGIN</div>
+      <h2>How to play</h2>
+      <div class="rule-list">
+        <div class="rule"><span>01</span><p>Answer each multiple-choice question by selecting one of four options.</p></div>
+        <div class="rule"><span>02</span><p>Correct answers earn points. A correct answer also gives a bonus.</p></div>
+        <div class="rule"><span>03</span><p>An incorrect answer uses one heart. The quiz ends when you run out of hearts.</p></div>
+        <div class="rule"><span>04</span><p>Use <b>Halves</b> to remove two wrong options and <b>Lights</b> for a clue. Each hint can be used once.</p></div>
+      </div>
+      <button id="beginBtn" class="primary">I'm ready <span>→</span></button>
+    </section>
+
+    <section id="quizScreen" class="panel quiz-panel hidden">
+      <div class="quiz-top">
+        <div><div class="eyebrow">JAVA KNOWLEDGE QUIZ</div><h2>Keep going, <span id="playerLabel"></span>!</h2></div>
+        <div class="score-pill">⭐ <span id="score">0</span> pts</div>
+      </div>
+      <div class="stats">
+        <div><small>QUESTION</small><b id="questionCount">1 / 10</b></div>
+        <div><small>HEARTS</small><b id="hearts" class="hearts">♥ ♥ ♥</b></div>
+        <div><small>STREAK BONUS</small><b id="streak">0</b></div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="question-meta"><span id="category">JAVA BASICS</span><span id="pointsLabel">+100 points</span></div>
+      <h3 id="questionText">Question goes here</h3>
+      <div id="options" class="options"></div>
+      <div id="hintText" class="hint-text" aria-live="polite"></div>
+      <div class="quiz-actions">
+        <button id="halvesBtn" class="secondary">½ Halves hint</button>
+        <button id="lightsBtn" class="secondary">✦ Lights hint</button>
+        <button id="nextBtn" class="primary next" disabled>Submit answer</button>
+      </div>
+      <p class="small-note">Select an option, then submit your answer.</p>
+    </section>
+
+    <section id="resultScreen" class="panel result-panel hidden">
+      <div class="result-icon">🏆</div>
+      <div class="eyebrow">QUIZ COMPLETED</div>
+      <h2 id="resultTitle">Well played!</h2>
+      <p id="resultMessage" class="lead"></p>
+      <div class="result-score"><strong id="finalScore">0</strong><span>total points</span></div>
+      <div class="result-grid">
+        <div><b id="correctCount">0</b><small>Correct</small></div>
+        <div><b id="wrongCount">0</b><small>Incorrect</small></div>
+        <div><b id="accuracy">0%</b><small>Accuracy</small></div>
+      </div>
+      <h3 class="rank-heading">Leaderboard</h3>
+      <div id="leaderboard" class="leaderboard"></div>
+      <div class="result-actions">
+        <button id="playAgainBtn" class="primary">Play again ↻</button>
+        <button id="homeBtn" class="secondary">Back to home</button>
+      </div>
+    </section>
+    <footer>QuizSpark <span>•</span> Built for the Java Collection Framework project</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
